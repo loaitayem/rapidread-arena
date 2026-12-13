@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="A quick pattern-memory game for a shared booth screen.">
+  <title>RapidRead Arena</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="page-header">
+      <p class="eyebrow">A shared-screen pattern challenge</p>
+      <h1>RapidRead Arena</h1>
+      <p class="build-id">Build · private-2026-12-13</p>
+    </header>
+
+    <section class="panel" aria-labelledby="game-title">
+      <h2 id="game-title" class="visually-hidden">Game</h2>
+      <div id="ready-screen">
+        <p class="instructions">Watch the numbered gates light up, then repeat the pattern. Clear six rounds to finish.</p>
+        <fieldset class="pace-options">
+          <legend>Choose a pace</legend>
+          <label><input type="radio" name="pace" value="standard" checked> Standard</label>
+          <label><input type="radio" name="pace" value="relaxed"> Relaxed</label>
+        </fieldset>
+        <p id="pace-details" class="subtle">450 ms flashes · 5 seconds to respond</p>
+        <p id="best-scores" class="best-scores" aria-live="polite"></p>
+        <p id="storage-note" class="storage-note"></p>
+        <button id="start-button" class="primary-button" type="button">Start</button>
+        <div id="clear-confirmation" class="confirmation" hidden>
+          <p>Clear both best scores?</p>
+          <button id="confirm-clear" type="button">Clear scores</button>
+          <button id="cancel-clear" type="button">Keep scores</button>
+        </div>
+        <button id="clear-button" class="text-button" type="button">Clear best scores</button>
+      </div>
+
+      <div id="play-screen" hidden>
+        <div class="play-meta">
+          <p id="round-label" class="round-label"></p>
+          <p id="score-label" class="score-label"></p>
+        </div>
+        <h2 id="phase-label" class="phase-label">Watch</h2>
+        <p id="clock-label" class="clock-label" aria-hidden="true"></p>
+        <div class="gate-grid" role="group" aria-label="Numbered gates">
+          <button class="gate gate-one" type="button" data-gate="1" aria-label="Gate 1" disabled><span>1</span></button>
+          <button class="gate gate-two" type="button" data-gate="2" aria-label="Gate 2" disabled><span>2</span></button>
+          <button class="gate gate-three" type="button" data-gate="3" aria-label="Gate 3" disabled><span>3</span></button>
+          <button class="gate gate-four" type="button" data-gate="4" aria-label="Gate 4" disabled><span>4</span></button>
+        </div>
+      </div>
+
+      <div id="results-screen" hidden>
+        <p class="eyebrow">Run complete</p>
+        <h2>Your result</h2>
+        <p id="final-score" class="final-score"></p>
+        <p id="final-rounds" class="subtle"></p>
+        <p id="final-best" class="best-scores"></p>
+        <button id="next-player" class="primary-button" type="button">Next player</button>
+      </div>
+      <p id="game-status" class="game-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+    <footer><p>Six rounds · 100 points per complete pattern · No account or network needed</p></footer>
+  </main>
+</body>
+</html>
