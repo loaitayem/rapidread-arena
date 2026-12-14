@@ -233,6 +233,28 @@ check("rapid intentional repeats of the same input kind are not suppressed", () 
   }
 });
 
+check("a matched key and click pair cannot suppress a third intentional input", () => {
+  const orders = [
+    [["key", "click", "click"], "key then two clicks"],
+    [["click", "key", "key"], "click then two keys"]
+  ];
+  const phases = orders.map(([inputs, name]) => {
+    const env = loadGame({ root: ROOT });
+    try {
+      const [gate] = startRepeat(env);
+      const choose = source => source === "key" ? env.press(String(gate)) : env.clickGate(gate);
+      choose(inputs[0]);
+      env.clock.advance(10);
+      choose(inputs[1]);
+      assert.equal(env.phase(), "Repeat", `${name}: the first two events should count once`);
+      env.clock.advance(10);
+      choose(inputs[2]);
+      return [name, env.phase(), env.score()];
+    } finally { env.dispose(); }
+  });
+  assert.deepEqual(phases, orders.map(([, name]) => [name, "Wrong gate", "Score 0/600"]));
+});
+
 check("rapid mixed input on different gates, including a valid non-adjacent repeat, all count", () => {
   const env = loadGame({ root: ROOT });
   try {
@@ -427,6 +449,25 @@ check("focus moves to the phase heading when a run starts and the heading is pro
     assert.equal(env.document.activeElement.id, "start-button");
     env.$("start-button").click();
     assert.equal(env.document.activeElement.id, "phase-label");
+  } finally { env.dispose(); }
+});
+
+check("restart updates the phase heading before moving focus to it", () => {
+  const env = loadGame({ root: ROOT });
+  try {
+    startRepeat(env);
+    env.document.hidden = true;
+    env.document.dispatch("visibilitychange");
+    env.document.hidden = false;
+    const heading = env.$("phase-label");
+    const focus = heading.focus.bind(heading);
+    const focusedLabels = [];
+    heading.focus = () => {
+      focusedLabels.push(heading.textContent);
+      focus();
+    };
+    env.start();
+    assert.deepEqual(focusedLabels, ["Watch"]);
   } finally { env.dispose(); }
 });
 

@@ -1,6 +1,6 @@
 # RapidRead Arena
 
-**Play it:** <https://loaitayem.github.io/rapidread-arena/> · **Source:** <https://github.com/loaitayem/rapidread-arena> · **Version:** 1.0.1 · **License:** MIT
+**Play it:** <https://loaitayem.github.io/rapidread-arena/> · **Source:** <https://github.com/loaitayem/rapidread-arena> · **Version:** 1.0.2 · **License:** MIT
 
 RapidRead Arena is a six-round sequence-memory game in the tradition of classic memory-pattern games. Watch four numbered gates, then repeat each pattern by clicking, tapping, using Tab and Enter, or pressing keys 1–4. Each complete round earns 100 points. Choose Standard or Relaxed before starting. One wrong gate or timeout ends that round; the game reports the result and continues. The results screen shows the score, rounds cleared, and best score for that pace. **Next player** starts a clean run with Standard selected.
 
@@ -11,8 +11,8 @@ RapidRead Arena is a six-round sequence-memory game in the tradition of classic 
 
 ## Keyboard and access
 
-- Use Tab and Enter or Space to operate controls. Starting a run moves keyboard focus to the phase heading, so focus is not left on the hidden Start button.
-- During **Repeat**, press 1, 2, 3, or 4 to choose a gate. Held or modified digit key events are ignored. If one choice reaches the page as both a key press and a click on the same gate within 200 ms, it counts once; repeated presses of the same kind, and any other gate, always count.
+- Use Tab and Enter or Space to operate controls. When you start or restart a run, the phase heading says **Watch** before it receives keyboard focus.
+- During **Repeat**, press 1, 2, 3, or 4 to choose a gate. Held or modified digit key events are ignored. When a key press and a click reach the same gate within 200 ms, the game counts the pair once. The next input starts a new choice, even on the same gate. Two consecutive key presses or two consecutive clicks always count separately.
 - Gate numbers and shapes supplement color. Reduced-motion settings remove movement effects while keeping the cue changes.
 - The layout targets a minimum viewport width of 320 CSS pixels and provides gate controls at least 44 CSS pixels tall.
 - The cue is visual only. There is no audio or spoken cue, so a player who cannot see the gates light up cannot play Watch.
@@ -31,12 +31,12 @@ RapidRead Arena is a six-round sequence-memory game in the tradition of classic 
 
 ## How it was made
 
-This game was written by AI coding agents working for the account holder, who publishes it under the MIT license. The agents wrote the code, the tests and these documents. A separate AI agent then audited the live page in a browser and its findings drove version 1.0.1. A person has not yet played through the whole game and recorded a demo.
+This game was written by AI coding agents working for the account holder, who publishes it under the MIT license. The agents wrote the code, the tests and these documents. A separate AI agent then audited the live page in a browser and its findings drove version 1.0.1. Further input and keyboard focus tests informed version 1.0.2. A person has not yet played through the whole game and recorded a demo.
 
 ## Verification
 
 - Automated: `node tests/run-tests.js` (Node, no packages).
-- Browser: see [`docs/BROWSER-CHECKS.md`](docs/BROWSER-CHECKS.md) for the audit of the first public revision, what it found, and the re-run after the fixes. Chrome was used; Safari has not been tested.
+- Browser: see [`docs/BROWSER-CHECKS.md`](docs/BROWSER-CHECKS.md) for the Chrome results by revision. Safari remains untested.
 - Not done yet: a human-recorded demo video, and any contest submission. No JetBrains tool was used; see [`docs/TOOLING.md`](docs/TOOLING.md).
 
 ## License

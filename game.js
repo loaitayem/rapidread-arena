@@ -50,14 +50,17 @@
     return Number.isFinite(elapsed) && elapsed >= 0 && elapsed <= windowMs;
   }
 
-  // Remembers the last accepted input so the rule above can be applied. reset() is called whenever the
-  // phase changes, so an input never counts as a duplicate of one from an earlier phase.
+  // Matches an accepted input with at most one duplicate. Reset between phases so inputs from
+  // an earlier phase cannot be paired with new ones.
   function createInputFilter(windowMs = MIXED_INPUT_WINDOW_MS) {
     let last = null;
     return Object.freeze({
       accept(gate, source, at) {
         const input = { gate, source, at };
-        if (isMixedInputDuplicate(last, input, windowMs)) return false;
+        if (isMixedInputDuplicate(last, input, windowMs)) {
+          last = null;
+          return false;
+        }
         last = input;
         return true;
       },
@@ -197,8 +200,8 @@
       answers = [];
       status.textContent = "";
       setScreen("play");
-      phaseLabel.focus();
       beginRound(runId);
+      phaseLabel.focus();
     }
     function beginRound(id) {
       if (id !== runId) return;
