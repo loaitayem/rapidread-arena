@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#111827">
   <meta name="description" content="A quick pattern-memory game for a shared booth screen.">
   <title>RapidRead Arena</title>
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32">
   <link rel="stylesheet" href="styles.css">
   <script src="game.js" defer></script>
 </head>
@@ -14,7 +15,7 @@
     <header class="page-header">
       <p class="eyebrow">A shared-screen pattern challenge</p>
       <h1>RapidRead Arena</h1>
-      <p class="build-id">Build · private-2026-12-13</p>
+      <p class="build-id">Version 1.0.1</p>
     </header>
 
     <section class="panel" aria-labelledby="game-title">
@@ -43,7 +44,7 @@
           <p id="round-label" class="round-label"></p>
           <p id="score-label" class="score-label"></p>
         </div>
-        <h2 id="phase-label" class="phase-label">Watch</h2>
+        <h2 id="phase-label" class="phase-label" tabindex="-1">Watch</h2>
         <p id="clock-label" class="clock-label" aria-hidden="true"></p>
         <div class="gate-grid" role="group" aria-label="Numbered gates">
           <button class="gate gate-one" type="button" data-gate="1" aria-label="Gate 1" disabled><span>1</span></button>

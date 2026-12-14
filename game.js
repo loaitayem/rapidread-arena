@@ -10,6 +10,7 @@
   const FEEDBACK_MS = 750;
   const STORAGE_KEY = "rapidread.best.v1";
   const TIMING_TOLERANCE_MS = 50;
+  const MIXED_INPUT_WINDOW_MS = 200;
 
   function generateCueSequence(length, random = Math.random) {
     if (!Number.isInteger(length) || length < 0) throw new RangeError("length must be a non-negative integer");
@@ -40,6 +41,30 @@
     return !Number.isFinite(now) || !Number.isFinite(deadline) || now >= deadline;
   }
 
+  // One physical choice can reach the page twice: a key press and a click on the same gate within a few
+  // milliseconds. Only that pairing is a duplicate: same gate, different input kind, inside the window.
+  // Same-kind repeats (key then key, click then click) and different gates are always real inputs.
+  function isMixedInputDuplicate(previous, current, windowMs = MIXED_INPUT_WINDOW_MS) {
+    if (!previous || !current || previous.gate !== current.gate || previous.source === current.source) return false;
+    const elapsed = current.at - previous.at;
+    return Number.isFinite(elapsed) && elapsed >= 0 && elapsed <= windowMs;
+  }
+
+  // Remembers the last accepted input so the rule above can be applied. reset() is called whenever the
+  // phase changes, so an input never counts as a duplicate of one from an earlier phase.
+  function createInputFilter(windowMs = MIXED_INPUT_WINDOW_MS) {
+    let last = null;
+    return Object.freeze({
+      accept(gate, source, at) {
+        const input = { gate, source, at };
+        if (isMixedInputDuplicate(last, input, windowMs)) return false;
+        last = input;
+        return true;
+      },
+      reset() { last = null; }
+    });
+  }
+
   function validateBestScores(value) {
     if (!value || typeof value !== "object" || Array.isArray(value)) return null;
     const valid = (score) => Number.isInteger(score) && score >= 0 && score <= 600 && score % 100 === 0;
@@ -62,9 +87,12 @@
     FEEDBACK_MS,
     STORAGE_KEY,
     TIMING_TOLERANCE_MS,
+    MIXED_INPUT_WINDOW_MS,
     generateCueSequence,
     evaluateRound,
     withinTimingTolerance,
+    isMixedInputDuplicate,
+    createInputFilter,
     isResponseExpired,
     validateBestScores,
     resetRun,
@@ -100,9 +128,10 @@
     let sessionOnly = window.location.protocol === "file:";
     let phaseTimer = null;
     let animationFrame = null;
-    let runToken = 0;
+    let runId = 0;
     let responseDeadline = 0;
     let answers = [];
+    const inputFilter = rules.createInputFilter();
 
     function announce(message) { status.textContent = message; }
     function setScreen(name) {
@@ -116,6 +145,7 @@
       phaseTimer = null;
       animationFrame = null;
       gates.forEach((gate) => gate.classList.remove("is-lit"));
+      inputFilter.reset();
     }
     function renderBest() {
       bestLabel.textContent = `Best · Standard ${bestScores.standard}/600 · Relaxed ${bestScores.relaxed}/600`;
@@ -158,7 +188,7 @@
       updatePlayLabels();
     }
     function startRun() {
-      runToken += 1;
+      runId += 1;
       cancelScheduledWork();
       const selected = selectedPace();
       state = rules.resetRun();
@@ -167,12 +197,13 @@
       answers = [];
       status.textContent = "";
       setScreen("play");
-      beginRound(runToken);
+      phaseLabel.focus();
+      beginRound(runId);
     }
-    function beginRound(token) {
-      if (token !== runToken) return;
+    function beginRound(id) {
+      if (id !== runId) return;
       const length = rules.getNextRoundLength(state.roundIndex);
-      if (length === null) { finishRun(token); return; }
+      if (length === null) { finishRun(id); return; }
       const config = rules.PACE_CONFIG[state.pace];
       state.sequence = rules.generateCueSequence(length);
       state.answerIndex = 0;
@@ -181,7 +212,7 @@
       setPhase("watch", "Watch");
       let cueIndex = 0;
       const showNextCue = () => {
-        if (token !== runToken) return;
+        if (id !== runId) return;
         if (cueIndex >= state.sequence.length) { phaseTimer = window.setTimeout(beginResponse, config.gapMs); return; }
         gates[state.sequence[cueIndex] - 1].classList.add("is-lit");
         phaseTimer = window.setTimeout(() => {
@@ -196,6 +227,7 @@
       phaseTimer = null;
       const config = rules.PACE_CONFIG[state.pace];
       responseDeadline = performance.now() + config.responseMs;
+      inputFilter.reset();
       setPhase("respond", "Repeat");
       renderClock();
       function renderClock() {
@@ -207,9 +239,11 @@
       }
       phaseTimer = window.setTimeout(() => resolveRound("Time up"), config.responseMs);
     }
-    function acceptGate(gateNumber) {
+    function acceptGate(gateNumber, source) {
       if (state.phase !== "respond") return;
-      if (rules.isResponseExpired(performance.now(), responseDeadline)) { resolveRound("Time up"); return; }
+      const now = performance.now();
+      if (rules.isResponseExpired(now, responseDeadline)) { resolveRound("Time up"); return; }
+      if (!inputFilter.accept(gateNumber, source, now)) return;
       const expected = state.sequence[state.answerIndex];
       answers.push(gateNumber);
       if (gateNumber !== expected) { resolveRound("Wrong gate"); return; }
@@ -227,14 +261,14 @@
       setPhase("feedback", outcome);
       clockLabel.textContent = "";
       state.roundIndex += 1;
-      const token = runToken;
+      const id = runId;
       phaseTimer = window.setTimeout(() => {
         phaseTimer = null;
-        beginRound(token);
+        beginRound(id);
       }, rules.FEEDBACK_MS);
     }
-    function finishRun(token) {
-      if (token !== runToken) return;
+    function finishRun(id) {
+      if (id !== runId) return;
       cancelScheduledWork();
       state.phase = "results";
       const prior = bestScores[state.pace];
@@ -248,7 +282,7 @@
       nextPlayerButton.focus();
     }
     function returnToReady(message) {
-      runToken += 1;
+      runId += 1;
       cancelScheduledWork();
       state = rules.resetRun();
       paceInputs.forEach((input) => { input.checked = input.value === "standard"; });
@@ -286,13 +320,13 @@
       announce("Best scores kept.");
       clearButton.focus();
     });
-    gates.forEach((gate) => gate.addEventListener("click", () => acceptGate(Number(gate.dataset.gate))));
+    gates.forEach((gate) => gate.addEventListener("click", () => acceptGate(Number(gate.dataset.gate), "pointer")));
     document.addEventListener("keydown", (event) => {
       if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (!/^[1-4]$/.test(event.key)) return;
       if (state.phase !== "respond") return;
       event.preventDefault();
-      acceptGate(Number(event.key));
+      acceptGate(Number(event.key), "keyboard");
     });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && ["watch", "respond", "feedback"].includes(state.phase)) {

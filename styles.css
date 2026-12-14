@@ -44,6 +44,7 @@ h2 { margin: .3rem 0 .8rem; }
 .play-meta { display: flex; justify-content: space-between; gap: 1rem; color: #cbd5e1; }
 .play-meta p { margin: 0; }
 .phase-label { min-height: 2.6rem; margin: .6rem 0; text-align: center; font-size: clamp(1.5rem, 5vw, 2rem); }
+.phase-label:focus { outline: none; }
 .clock-label { min-height: 1.5rem; margin: -.4rem 0 .7rem; text-align: center; color: #fcd34d; font-variant-numeric: tabular-nums; }
 .gate-grid { display: grid; width: min(100%, 25rem); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 3vw, 1.2rem); margin: 0 auto; }
 .gate { display: grid; min-width: 44px; min-height: clamp(6rem, 28vw, 9rem); place-items: center; border: 3px solid #cbd5e1; background: #334155; color: #fff; font-size: 2rem; font-weight: 850; cursor: pointer; transition: background-color 100ms ease, outline-color 100ms ease; }

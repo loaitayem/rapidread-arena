@@ -1,3 +1,7 @@
-# To be completed by the account holder after the JetBrains codes arrive
+# Tooling record
 
-No JetBrains tool was used to build this private copy. No Air session, JetBrains version, tool-assisted code change, or JetBrains validation is claimed. After the codes arrive, the account holder should record the actual tool and version, session evidence, substantive changes, code references, and observed checks here. Until that work is completed and evidenced, do not describe JetBrains tooling as past work.
+**Gap, stated plainly:** No JetBrains tool was used to build this project. No JetBrains Air session, JetBrains IDE or Junie run, version, tool-assisted code change, or JetBrains validation exists, and none is claimed.
+
+What was used: AI coding agents wrote and revised the code, the tests and the documents, and a separate AI agent ran a browser audit (Playwright driving headless Chrome). Their results are in [`BROWSER-CHECKS.md`](BROWSER-CHECKS.md).
+
+If JetBrains tooling is used later, the person who ran it should record here the actual tool and version, session evidence, the substantive changes it made, code references, and the checks observed. Until that work is done and evidenced, do not describe JetBrains tooling as past work.

@@ -1,6 +1,6 @@
 # Browser checks
 
-This is the 17-check plan from the entry package. The private build has no published Pages URL, public repository revision, YouTube video, or Devpost submission yet. Browser results and versions belong in `../BUILD-REPORT.md` after the required actual checks.
+This is the 17-check plan from the entry package, followed by the results observed so far. The game is public at <https://loaitayem.github.io/rapidread-arena/> and its source is at <https://github.com/loaitayem/rapidread-arena>. No demo video or contest submission exists yet, so check 17 has not been run.
 
 1. **First launch.** Open `index.html`. Expect at most two instruction sentences, four numbered shapes, Standard selected, Start enabled, and empty best scores on first use.
 2. **Watch and respond.** Start Standard; watch the first two gates and repeat them by click. Expect phase labels, input only during Repeat, and Correct with the score increasing from 0 to 100.
@@ -19,3 +19,29 @@ This is the 17-check plan from the entry package. The private build has no publi
 15. **Clean copy on a fresh browser profile.** In clean Chrome and Safari profiles with network disconnected, open local `index.html`, complete a game, and select Next player. Expect no external requests, empty initial records, session-only scores, normal completion, and reset.
 16. **Signed-out public entry path and source ZIP.** Open the Pages URL signed out, complete and reset a run, inspect the public repository's MIT license, README, and playable files, compare the footer/README build ID with the recorded Pages revision, then open a downloaded repo ZIP offline and complete a run.
 17. **Release readback.** Open the final YouTube URL signed out; verify public playback under three minutes and the full gameplay loop. After submission, reopen Devpost and verify Submitted, Category 3, and all three working links.
+
+## Results observed
+
+Method: a separate AI agent drove headless Chrome 159 with Playwright 1.61.1 against the live page on 2026-12-14, using a fresh browser profile. It ran checks 1–16 and five extra probes (A1 corrupt storage, A2 gate bursts, A3 key plus click on one gate, A4 external requests and leaked strings, A5 contest-readiness and file size). Check 17 needs a public video and a submission, which do not exist.
+
+### First public revision, `e39d35de86c0270617bfb3e0074a4b24c772c732`
+
+| Result | Checks |
+|---|---|
+| Passed (13) | 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 |
+| Failed (2) | 1 (first launch logged a 404 for `favicon.ico`), 16 (README and this file were out of date, and the page header showed a pre-release label) |
+| Blocked (1) | 15 (the offline `file:` run in Chromium passed; Safari could not be run, so it is untested) |
+| Probes | 4 of 5 passed; A3 failed: a key press and a click on the same gate registered twice and ended the round as Wrong gate |
+
+### Repaired revision (version 1.0.1)
+
+Repairs: a relative `favicon.ico` link and file; one choice delivered as key plus click counts once (see [`../README.md`](../README.md)); a release version label instead of the pre-release label; focus moves to the phase heading when a run starts; README and this file corrected.
+
+Browser re-run of the repaired revision: recorded in the next commit, after that run has been done against the live page.
+
+### Still not tested or not done
+
+- Safari (any version): untested; no Safari run was available.
+- Check 17: no public demo video and no contest submission yet.
+- Human play-through: no person has recorded a full play-through.
+- JetBrains tooling: none used; see [`TOOLING.md`](TOOLING.md).
