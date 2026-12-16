@@ -4,8 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111827">
-  <meta name="description" content="A quick pattern-memory game for a shared booth screen.">
-  <title>RapidRead Arena</title>
+  <meta name="description" content="Watch two gates flash, then tap them in order for 100 points. Try six rounds on one shared screen.">
+  <title>RapidRead Arena · Two flashes for 100 points</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="RapidRead Arena · Two flashes for 100 points">
+<meta property="og:description" content="Watch two gates flash, then tap them in order for 100 points. Can you remember four by round six?">
+<meta property="og:url" content="https://loaitayem.github.io/rapidread-arena/">
+<meta property="og:image" content="https://loaitayem.github.io/rapidread-arena/rapidread-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four coloured gates marked 1 to 4. Gate 3 is glowing.">
+<meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32">
   <link rel="stylesheet" href="styles.css">
   <script src="game.js" defer></script>
@@ -13,24 +22,32 @@
 <body>
   <main class="shell">
     <header class="page-header">
-      <p class="eyebrow">A shared-screen pattern challenge</p>
+      <p class="eyebrow">Memory arcade &nbsp; / &nbsp; 6 rounds</p>
       <h1>RapidRead Arena</h1>
-      <p class="build-id">Version 1.0.2</p>
+
     </header>
 
     <section class="panel" aria-labelledby="game-title">
       <h2 id="game-title" class="visually-hidden">Game</h2>
       <div id="ready-screen">
-        <p class="instructions">Watch the numbered gates light up, then repeat the pattern. Clear six rounds to finish.</p>
+        <h2>Two flashes for 100 points</h2>
+        <figure aria-label="Example only. If 3 lights up then 2, tap 3 then 2.">
+          <div class="demo" aria-hidden="true"><div><b>1</b><b>2</b><b>3</b><b>4</b></div>
+          <svg width="50" height="32" viewBox="0 0 50 32" fill="#dfff70"><path d="M0 11h26L22 1l27 15-27 15 4-10H0z"/></svg>
+          <div><b>1</b><b>2</b><b>3</b><b>4</b></div></div>
+          <figcaption>Example &nbsp; / &nbsp; 3 then 2</figcaption>
+        </figure>
+        <p class="instructions">Watch for two lights. When you see <strong>Repeat</strong>, tap them in order.</p>
         <fieldset class="pace-options">
           <legend>Choose a pace</legend>
           <label><input type="radio" name="pace" value="standard" checked> Standard</label>
           <label><input type="radio" name="pace" value="relaxed"> Relaxed</label>
         </fieldset>
         <p id="pace-details" class="subtle">450 ms flashes · 5 seconds to respond</p>
+        <button id="start-button" class="primary-button" type="button">Start round 1 →</button>
         <p id="best-scores" class="best-scores" aria-live="polite"></p>
         <p id="storage-note" class="storage-note"></p>
-        <button id="start-button" class="primary-button" type="button">Start</button>
+
         <div id="clear-confirmation" class="confirmation" hidden>
           <p>Clear both best scores?</p>
           <button id="confirm-clear" type="button">Clear scores</button>
@@ -64,7 +81,7 @@
       </div>
       <p id="game-status" class="game-status" role="status" aria-live="polite" aria-atomic="true"></p>
     </section>
-    <footer><p>Six rounds · 100 points per complete pattern · No account or network needed</p></footer>
+    <footer><p>Version 1.0.2 · Six rounds · 100 points per complete pattern · No account or network needed</p></footer>
   </main>
 </body>
 </html>

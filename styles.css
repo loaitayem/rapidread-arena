@@ -78,3 +78,33 @@ footer { margin: 1rem 0 0; color: #94a3b8; text-align: center; font-size: .85rem
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
   .gate.is-lit { filter: none; }
 }
+
+/* Cabinet lettering and a two-frame example. No timing dependency. */
+body{background:#101325}
+.shell{width:min(94%,36rem);padding:1.25rem 0}
+.page-header{margin:0 0 1rem}
+h1{font:italic 1000 clamp(30px,9.5vw,54px)/1.1 system-ui;letter-spacing:-.065em;text-shadow:2px 3px #7341cf}
+.eyebrow,figcaption{font:700 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#dfff70}
+.panel{background:#1b1e36;border:2px solid #555584;box-shadow:0 6px #0a0b17;min-height:0;padding:clamp(14px,4vw,26px)}
+#ready-screen h2{text-align:center;font-size:clamp(19px,5.5vw,26px);letter-spacing:-.04em}
+figure{margin:1rem auto;text-align:center}
+.demo{display:flex;align-items:center;justify-content:center;gap:5%}
+.demo div{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.demo b{font:900 24px/1 system-ui;display:grid;place-items:center;width:clamp(42px,12vw,64px);aspect-ratio:1;border:2px solid #ffffff88;opacity:.45}
+.demo b:first-child{background:#1d4ed8;border-radius:50% 50% 8% 8%}
+.demo b:nth-child(2){background:#047857;border-radius:8% 50%}
+.demo b:nth-child(3){background:#b45309;border-radius:8%}
+.demo b:last-child{background:#7e22ce;border-radius:50% 8%}
+.demo div:first-child b:nth-child(3),.demo div:last-child b:nth-child(2){opacity:1;border-color:white;outline:2px solid white;outline-offset:2px;box-shadow:0 0 20px #ffffff66}
+figcaption{margin-top:12px;color:#cec3ff}
+.instructions{font-size:1rem;max-width:32ch;margin:0 auto 14px;line-height:1.4}
+.pace-options{gap:8px}
+.pace-options label{padding:.3rem .5rem}
+.pace-options label:has(:checked){border-color:#dfff70;background:#313453}
+.pace-options input{margin:0;accent-color:#dfff70}
+.primary-button{background:#dfff70;color:#14162e;width:100%;box-shadow:0 4px #879c37;font-size:1.15rem}
+.subtle,.best-scores,.text-button,footer{font-size:14px}
+.storage-note:empty,.game-status:empty{display:none}
+.best-scores{margin:1rem 0 0}
+.text-button{margin:0 auto;padding:.2rem}
+@media(max-height:700px){.shell{padding-top:10px}.demo b{width:38px}.panel{padding:12px}.gate{min-height:85px}figure{margin:10px auto}}
